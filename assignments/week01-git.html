@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git &amp; GitHub | Week 01</title>
+  <meta name="description" content="Step-by-step record of setting up Git, creating an SSH key, making a GitHub repository and pushing my first commit.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../images/profile.jpg" type="image/jpeg">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span> mkbantu</a>
+    <nav aria-label="Main navigation">
+      <ul class="main-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="week01-git.html" aria-current="page">Git &amp; GitHub</a></li>
+        <li><a href="week01-editor.html">Code editor</a></li>
+        <li><a href="week02-website.html">This website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Week 01 · Task 1</p>
+      <h1>Setting up Git and GitHub</h1>
+      <p class="summary">
+        Install Git, connect it to GitHub with an SSH key, create my
+        <code>mkbantu.github.io</code> repository, and push my first commit.
+      </p>
+    </div>
+
+    <div class="prose">
+      <h2>1. The assignment</h2>
+      <p>
+        Create a GitHub account, install Git, set my name and email, create and register
+        an SSH key, test the connection, create a public repository named
+        <code>mkbantu.github.io</code>, clone it, and commit and push my first file.
+        Document every command, the settings I changed, my commit history, and at least
+        one problem I solved.
+      </p>
+
+      <h2>2. What I did</h2>
+
+      <h3>Step 1 — Create the GitHub account</h3>
+      <p>
+        I already had a GitHub account, <a href="https://github.com/mkbantu">@mkbantu</a>.
+        The username matters because it becomes part of the website address:
+        <code>https://mkbantu.github.io</code>. I checked that the account was mine and
+        that I was signed in before changing any settings.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 1]</strong>
+          GitHub profile page showing the username <code>mkbantu</code>.
+        </div>
+        <figcaption>Figure 1: My GitHub profile. The username in the URL becomes the address of my website.</figcaption>
+      </figure>
+
+      <h3>Step 2 — Install Git</h3>
+      <p>On Ubuntu, Git is installed from the official package repository:</p>
+      <pre><code>sudo apt update
+sudo apt install git</code></pre>
+      <p>I checked the installation and the version:</p>
+      <pre><code>git --version</code></pre>
+      <p>Output on my machine: <code>git version 2.53.0</code>.</p>
+
+      <h3>Step 3 — Set my name and email</h3>
+      <p>Git needs to know who is making each commit. I set this once, globally:</p>
+      <pre><code>git config --global user.name "Mukundabantu Mohammed"
+git config --global user.email "mkbantu56@gmail.com"</code></pre>
+      <p>To confirm the values were saved:</p>
+      <pre><code>git config --global --list</code></pre>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 2]</strong>
+          Terminal output of <code>git config --global --list</code> showing my name and email.
+        </div>
+        <figcaption>Figure 2: The global Git identity used for every commit on this machine.</figcaption>
+      </figure>
+
+      <h3>Step 4 — Create an SSH key</h3>
+      <p>
+        An SSH key lets GitHub recognise my computer without me typing a password on
+        every push. I created an Ed25519 key, which is the current recommended type:
+      </p>
+      <pre><code>ssh-keygen -t ed25519 -C "mkbantu56@gmail.com"</code></pre>
+      <p>
+        I accepted the default file location (<code>~/.ssh/id_ed25519</code>) and set a
+        passphrase. Then I started the SSH agent and added the key:
+      </p>
+      <pre><code>eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519</code></pre>
+      <p>I printed the public key so I could copy it:</p>
+      <pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+      <div class="callout warn">
+        <p><strong>Only the public key is shared.</strong> The file ending in <code>.pub</code> is safe to paste into GitHub. The private key (<code>id_ed25519</code>, without <code>.pub</code>) must never leave my computer.</p>
+      </div>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 3]</strong>
+          Terminal showing <code>ssh-keygen</code> finishing and the public key printed by <code>cat</code>.
+        </div>
+        <figcaption>Figure 3: Generating the key pair and printing the public half.</figcaption>
+      </figure>
+
+      <h3>Step 5 — Add the key to GitHub and test the connection</h3>
+      <p>
+        In GitHub I opened <strong>Settings → SSH and GPG keys → New SSH key</strong>,
+        gave it a title (<em>IH/IE laptop</em>) and pasted the public key.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 4]</strong>
+          GitHub → Settings → SSH and GPG keys, showing the key I added and its title.
+        </div>
+        <figcaption>Figure 4: The public key registered on my GitHub account.</figcaption>
+      </figure>
+      <p>Then I tested the connection:</p>
+      <pre><code>ssh -T git@github.com</code></pre>
+      <p>A successful test prints a message like this:</p>
+      <pre><code>Hi mkbantu! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 5]</strong>
+          Terminal showing <code>Hi mkbantu! You've successfully authenticated…</code>
+        </div>
+        <figcaption>Figure 5: The SSH test succeeds, which proves GitHub recognises this computer.</figcaption>
+      </figure>
+
+      <h3>Step 6 — Create the repository</h3>
+      <p>
+        I created a new <strong>public</strong> repository named
+        <code>mkbantu.github.io</code>. The exact name is required for a user site:
+        GitHub Pages serves it at <code>https://mkbantu.github.io</code>. I did not add a
+        README, because I wanted to make the first commit myself.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 6]</strong>
+          The new repository page: name <code>mkbantu.github.io</code>, Public badge, and the clone button.
+        </div>
+        <figcaption>Figure 6: The public repository that becomes my website.</figcaption>
+      </figure>
+
+      <h3>Step 7 — Clone it, add a file, commit and push</h3>
+      <p>I cloned the empty repository to my computer:</p>
+      <pre><code>git clone git@github.com:mkbantu/mkbantu.github.io.git
+cd mkbantu.github.io</code></pre>
+      <p>I created a first file, <code>index.html</code>, then staged and committed it:</p>
+      <pre><code>git status
+git add index.html
+git commit -m "Add first version of the home page"</code></pre>
+      <p>And pushed it to GitHub:</p>
+      <pre><code>git push -u origin main</code></pre>
+      <p>To review the history I had created:</p>
+      <pre><code>git log --oneline</code></pre>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 7]</strong>
+          <code>git log --oneline</code> showing my commits, newest first.
+        </div>
+        <figcaption>Figure 7: My commit history. Each line is one saved change with its short hash and message.</figcaption>
+      </figure>
+
+      <h2>3. Problems and how I solved them</h2>
+
+      <h3>Problem: <code>Permission denied (publickey)</code></h3>
+      <p>
+        My first SSH test failed:
+      </p>
+      <pre><code>$ ssh -T git@github.com
+git@github.com: Permission denied (publickey).</code></pre>
+      <p>
+        GitHub received the connection but did not recognise my key, so it refused it.
+        The cause was that the public key had not been added to my GitHub account yet —
+        generating a key on the computer is only half of the setup.
+      </p>
+      <p><strong>What I did to fix it:</strong></p>
+      <ol>
+        <li>Printed the public key again with <code>cat ~/.ssh/id_ed25519.pub</code>.</li>
+        <li>Copied the whole line, starting with <code>ssh-ed25519</code>.</li>
+        <li>Pasted it into <strong>GitHub → Settings → SSH and GPG keys → New SSH key</strong> and saved.</li>
+        <li>Ran <code>ssh -T git@github.com</code> again. This time it answered <code>Hi mkbantu! You've successfully authenticated…</code>.</li>
+      </ol>
+      <div class="callout good">
+        <p><strong>Lesson:</strong> <code>Permission denied (publickey)</code> almost always means the key is missing from the account, or the SSH agent is not holding it. Check <code>ssh-add -l</code> and the GitHub SSH settings before changing anything else.</p>
+      </div>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 8]</strong>
+          The failing <code>Permission denied (publickey)</code> output next to the successful test after adding the key.
+        </div>
+        <figcaption>Figure 8: The error and the fix — adding the public key to GitHub made the same command succeed.</figcaption>
+      </figure>
+
+      <h2>4. What I learned</h2>
+      <p>
+        Git and GitHub are two different things: Git saves versions on my computer, and
+        GitHub stores a copy online and lets other people see it. The SSH key is what
+        connects the two safely. I also learned that an error message is useful evidence:
+        copying the exact <code>Permission denied (publickey)</code> line made the cause
+        obvious instead of guessing.
+      </p>
+      <p>
+        The part I want to get faster at is reading <code>git status</code> before every
+        commit, so I always know exactly what I am about to save.
+      </p>
+
+      <h2>5. Files and references</h2>
+      <ul>
+        <li>Repository: <a href="https://github.com/mkbantu/mkbantu.github.io">github.com/mkbantu/mkbantu.github.io</a></li>
+        <li>Git documentation: <a href="https://git-scm.com/doc">git-scm.com/doc</a></li>
+        <li>GitHub Docs — <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">Connecting to GitHub with SSH</a></li>
+        <li>GitHub Docs — <a href="https://docs.github.com/en/pages">GitHub Pages</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Mukundabantu Mohammed · Built by hand with HTML and CSS.</span>
+    <span><a href="week01-editor.html">Next: code editor →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
