@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building this website | Week 02</title>
+  <meta name="description" content="How this portfolio is organised, how the first page was written, how it was published with GitHub Pages, and what I would improve next.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../images/profile.jpg" type="image/jpeg">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span> mkbantu</a>
+    <nav aria-label="Main navigation">
+      <ul class="main-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="week01-git.html">Git &amp; GitHub</a></li>
+        <li><a href="week01-editor.html">Code editor</a></li>
+        <li><a href="week02-website.html" aria-current="page">This website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Week 02 · Task 3</p>
+      <h1>Building and publishing this website</h1>
+      <p class="summary">
+        How the site is organised, how I wrote the first page with hand-written HTML and
+        CSS, how I published it with GitHub Pages, and what I would improve next.
+      </p>
+    </div>
+
+    <div class="prose">
+      <h2>1. The assignment</h2>
+      <p>
+        Build a personal portfolio with hand-written HTML and CSS, with a menu linking all
+        six required pages, and publish it with GitHub Pages. Keep every image under
+        300&nbsp;kB and avoid uploading raw videos.
+      </p>
+
+      <h2>2. What I did</h2>
+
+      <h3>Step 1 — Choose how to build it</h3>
+      <p>
+        I chose <strong>plain HTML and CSS</strong> instead of a framework or a site
+        generator. The site is small, the pages are mostly text, and I wanted to understand
+        every line. A framework would have added a build step and dependencies without
+        solving a problem I actually had. If the site grows to dozens of pages, I would
+        revisit that decision and consider a static site generator.
+      </p>
+
+      <h3>Step 2 — Organise the folders</h3>
+      <p>
+        I followed the structure suggested in the assignment. Lowercase names, hyphens
+        instead of spaces, and one folder for images:
+      </p>
+      <pre><code>mkbantu.github.io/
+├── index.html
+├── about.html
+├── public-speaking.html
+├── style.css
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+└── images/
+    ├── profile.jpg
+    ├── assignments/
+    └── public-speaking/</code></pre>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 1]</strong>
+          The VS Code Explorer showing the folder structure above.
+        </div>
+        <figcaption>Figure 1: The folder structure. Every page and image has a predictable place.</figcaption>
+      </figure>
+
+      <h3>Step 3 — Write the first page</h3>
+      <p>
+        I started with <code>index.html</code>. Every page uses the same skeleton:
+      </p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mukundabantu Mohammed | Documentation Portfolio&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;…navigation…&lt;/header&gt;
+  &lt;main&gt;…content…&lt;/main&gt;
+  &lt;footer&gt;…credits…&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>
+        The navigation is one list of links repeated on every page. On assignment pages
+        the paths start with <code>../</code> because those files live one folder deeper.
+        The menu item for the current page carries <code>aria-current="page"</code>, which
+        both styles the active link and tells a screen reader where the reader is.
+      </p>
+      <p>
+        All styling lives in one shared <code>style.css</code>. I used CSS variables for
+        the colours, a maximum content width, and a grid that collapses to one column on
+        a phone. There is no JavaScript on the site.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 2]</strong>
+          <code>index.html</code> open in VS Code with the rendered page in the Live Server preview.
+        </div>
+        <figcaption>Figure 2: Writing the first page and seeing the result immediately.</figcaption>
+      </figure>
+
+      <h3>Step 4 — Resize every image before committing</h3>
+      <p>
+        The rule is under 300&nbsp;kB per image. My profile photo started at 801&nbsp;kB as
+        a PNG. I converted and resized it with ImageMagick:
+      </p>
+      <pre><code>magick avatar.png -resize 480x480^ -gravity center -extent 480x480 \
+  -strip -quality 82 images/profile.jpg</code></pre>
+      <p>Then I checked that nothing was over the limit:</p>
+      <pre><code>find images -type f -size +300k</code></pre>
+      <p>The command printed nothing, which means every image is under 300&nbsp;kB. The final photo is 21&nbsp;kB.</p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 3]</strong>
+          Terminal output of <code>ls -lh images/</code> showing the image sizes.
+        </div>
+        <figcaption>Figure 3: The resized profile photo, well below the 300&nbsp;kB limit.</figcaption>
+      </figure>
+
+      <h3>Step 5 — Publish with GitHub Pages</h3>
+      <p>I pushed the site to the repository, then:</p>
+      <ol>
+        <li>Opened the repository on GitHub.</li>
+        <li>Went to <strong>Settings → Pages</strong>.</li>
+        <li>Under <em>Build and deployment</em>, chose <strong>Deploy from a branch</strong>.</li>
+        <li>Selected branch <strong>main</strong> and folder <strong>/ (root)</strong>.</li>
+        <li>Clicked <strong>Save</strong> and waited for the deployment to finish.</li>
+      </ol>
+      <p>
+        The site is live at <a href="https://mkbantu.github.io">https://mkbantu.github.io</a>.
+        Because the repository is named <code>mkbantu.github.io</code>, GitHub serves it at
+        the root of that address.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 4]</strong>
+          GitHub → Settings → Pages, showing “Deploy from a branch”, branch <code>main</code>, folder <code>/ (root)</code>.
+        </div>
+        <figcaption>Figure 4: The GitHub Pages settings used to publish this site.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 5]</strong>
+          The live site in a browser with <code>https://mkbantu.github.io</code> visible in the address bar.
+        </div>
+        <figcaption>Figure 5: The published site at its public address.</figcaption>
+      </figure>
+
+      <h2>3. Problems and how I solved them</h2>
+
+      <h3>Problem: the first visit returned 404</h3>
+      <p>
+        Immediately after saving the Pages settings, opening the address showed GitHub's
+        <em>404 — There isn't a GitHub Pages site here</em> page. The repository was
+        correct, so the cause was timing: GitHub had not finished building the site yet.
+      </p>
+      <p><strong>What I did:</strong></p>
+      <ol>
+        <li>Waited about a minute and refreshed with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>.</li>
+        <li>Checked the <strong>Actions</strong> tab to see the <code>pages build and deployment</code> run finish.</li>
+        <li>Reloaded <code>https://mkbantu.github.io</code>, which then loaded normally.</li>
+      </ol>
+      <p>
+        I also learned the other common cause: if the files are in the repository root,
+        the folder must be <strong>/ (root)</strong>. Choosing <strong>/docs</strong> when
+        there is no <code>docs</code> folder gives the same 404.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 6]</strong>
+          The 404 page next to the working site after the build finished.
+        </div>
+        <figcaption>Figure 6: The 404 that appears while Pages is still building.</figcaption>
+      </figure>
+
+      <h3>Problem: the profile photo was too large</h3>
+      <p>
+        The original avatar was 801&nbsp;kB, far above the 300&nbsp;kB rule. I resized and
+        converted it with the ImageMagick command in Step 4. The result is 21&nbsp;kB and
+        still looks sharp at the size it is displayed.
+      </p>
+
+      <h2>4. What I learned</h2>
+      <p>
+        A website is mostly decisions repeated consistently: the same header, the same
+        spacing scale, the same colour variables. Keeping all CSS in one file made it easy
+        to change the look of every page at once. I also learned that publishing is not
+        the same as finishing — after the first deploy I still had to check every link,
+        view the site on a phone-sized screen, and confirm image sizes.
+      </p>
+
+      <h3>What I would improve next</h3>
+      <ul>
+        <li>Add a dark/light theme switch that remembers the choice.</li>
+        <li>Add a search box once the site has more assignment pages.</li>
+        <li>Replace the screenshot placeholders with real images and add more diagrams.</li>
+        <li>Run the site through an accessibility checker and fix any contrast issues.</li>
+      </ul>
+
+      <h2>5. Group review</h2>
+      <div class="callout warn">
+        <p><strong>[To complete after the peer review]</strong> Replace this box with two or three sentences: which two teammates reviewed the site, what they said was clear, what step was missing or confusing, and what you changed as a result.</p>
+      </div>
+      <p>
+        The group task asked each member to open two teammates' sites, follow one page
+        step by step, and leave three notes: one thing that is clear, one missing or
+        confusing step, and one suggestion. I will record the feedback I received here and
+        link to the commit that fixed it.
+      </p>
+
+      <h2>6. Files and references</h2>
+      <ul>
+        <li>Repository: <a href="https://github.com/mkbantu/mkbantu.github.io">github.com/mkbantu/mkbantu.github.io</a></li>
+        <li>GitHub Docs — <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">Creating a GitHub Pages site</a></li>
+        <li>MDN — <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a></li>
+        <li>ImageMagick — <a href="https://imagemagick.org/">imagemagick.org</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Mukundabantu Mohammed · Built by hand with HTML and CSS.</span>
+    <span><a href="../public-speaking.html">Next: public speaking →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
