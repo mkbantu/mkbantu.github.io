@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code editor | Week 01</title>
+  <meta name="description" content="How I set up Visual Studio Code, installed Live Server and Prettier, used the built-in terminal, and committed from the Source Control panel.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../images/profile.jpg" type="image/jpeg">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span> mkbantu</a>
+    <nav aria-label="Main navigation">
+      <ul class="main-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="week01-git.html">Git &amp; GitHub</a></li>
+        <li><a href="week01-editor.html" aria-current="page">Code editor</a></li>
+        <li><a href="week02-website.html">This website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-head">
+      <p class="eyebrow">Week 01 · Task 2</p>
+      <h1>Setting up my code editor</h1>
+      <p class="summary">
+        Install Visual Studio Code, open my repository, add a live preview extension,
+        run Git from the built-in terminal, and make one commit from the Source Control panel.
+      </p>
+    </div>
+
+    <div class="prose">
+      <h2>1. The assignment</h2>
+      <p>
+        Install a code editor (VS Code is recommended), open the repository folder in it,
+        use its built-in terminal for Git commands, install a live preview extension such
+        as Live Server, and make at least one commit from the Source Control panel instead
+        of the terminal.
+      </p>
+
+      <h2>2. What I did</h2>
+
+      <h3>Step 1 — Install Visual Studio Code</h3>
+      <p>
+        I chose <strong>Visual Studio Code</strong> because it is free, works on Linux,
+        has a built-in terminal and Source Control panel, and has extensions for almost
+        everything I use (C++, Python, web development). On Ubuntu I installed it from
+        the official Microsoft package:
+      </p>
+      <pre><code>sudo snap install code --classic</code></pre>
+      <p>Or, using the <code>.deb</code> package from <a href="https://code.visualstudio.com/">code.visualstudio.com</a>:</p>
+      <pre><code>sudo apt install ./code_*.deb</code></pre>
+      <p>I checked that the command-line tool worked:</p>
+      <pre><code>code --version</code></pre>
+      <p>On my machine this printed version <code>1.149.0</code>.</p>
+
+      <h3>Step 2 — Open the repository folder</h3>
+      <p>From the terminal, inside my project folder, I ran:</p>
+      <pre><code>cd ~/Downloads/mkbantu.github.io
+code .</code></pre>
+      <p>
+        The <code>.</code> means “this folder”. VS Code opens with the whole repository in
+        the Explorer panel on the left, so I can see <code>index.html</code>,
+        <code>style.css</code> and the <code>assignments/</code> folder.
+      </p>
+
+      <h3>Step 3 — Install the extensions I need</h3>
+      <p>I installed two extensions from the Extensions view (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Extension</th><th>Why I added it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Live Server</strong> (Ritwick Dey)</td>
+              <td>Starts a local web server and refreshes the browser automatically every time I save an HTML or CSS file. Without it I would have to reload the page by hand after every change.</td>
+            </tr>
+            <tr>
+              <td><strong>Prettier</strong> (Prettier)</td>
+              <td>Formats HTML, CSS and JavaScript consistently, so my indentation stays readable and my diffs stay small.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The same installs can be done from the terminal:</p>
+      <pre><code>code --install-extension ritwickdey.LiveServer
+code --install-extension esbenp.prettier-vscode</code></pre>
+      <p>I confirmed they were installed:</p>
+      <pre><code>code --list-extensions | grep -Ei "liveserver|prettier"</code></pre>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 1]</strong>
+          The VS Code Extensions panel showing Live Server and Prettier installed.
+        </div>
+        <figcaption>Figure 1: The two extensions I added, and the reason for each.</figcaption>
+      </figure>
+
+      <h3>Step 4 — Preview the site with Live Server</h3>
+      <p>
+        In the Explorer I right-clicked <code>index.html</code> and chose
+        <strong>Open with Live Server</strong>. The browser opened
+        <code>http://127.0.0.1:5500/index.html</code>. I kept the editor and the browser
+        side by side, so every save showed up immediately on the right.
+      </p>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 2]</strong>
+          VS Code with the project open on the left and the Live Server preview of the site on the right.
+        </div>
+        <figcaption>Figure 2: My workspace: Explorer, code and the live preview in one screen.</figcaption>
+      </figure>
+
+      <h3>Step 5 — Use the built-in terminal</h3>
+      <p>
+        I opened the integrated terminal with <kbd>Ctrl</kbd>+<kbd>`</kbd> and ran my Git
+        commands there, so I never had to leave the editor:
+      </p>
+      <pre><code>git status
+git add .
+git commit -m "Add the About page"
+git push</code></pre>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 3]</strong>
+          The VS Code integrated terminal running <code>git status</code> and <code>git commit</code>.
+        </div>
+        <figcaption>Figure 3: Git running inside VS Code's built-in terminal.</figcaption>
+      </figure>
+
+      <h3>Step 6 — Commit from the Source Control panel</h3>
+      <p>
+        To prove I could work without the terminal, I made one commit from the Source
+        Control panel:
+      </p>
+      <ol>
+        <li>Opened <strong>Source Control</strong> with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>.</li>
+        <li>Checked that my changed files appeared under <em>Changes</em>.</li>
+        <li>Clicked the <strong>+</strong> next to each file to stage it.</li>
+        <li>Typed a message: <code>Draft the code editor page</code>.</li>
+        <li>Clicked <strong>Commit</strong>, then <strong>Sync Changes</strong> to push.</li>
+      </ol>
+      <figure>
+        <div class="shot-placeholder">
+          <strong>[Screenshot 4]</strong>
+          The Source Control panel with staged files, the commit message and the Commit button.
+        </div>
+        <figcaption>Figure 4: A commit made entirely from the Source Control panel.</figcaption>
+      </figure>
+
+      <h2>3. Problems and how I solved them</h2>
+
+      <h3>Problem: the extension install printed a warning that looked like an error</h3>
+      <p>
+        When I installed the extensions from the terminal, the output included:
+      </p>
+      <pre><code>(node:171379) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized…
+Extension 'ritwickdey.liveserver' v5.7.10 was successfully installed.</code></pre>
+      <p>
+        It looked alarming, but the last line confirms the install succeeded. The warning
+        comes from the extension's own dependencies, not from my project, so there was
+        nothing to fix. I checked with <code>code --list-extensions</code> and both
+        extensions were listed.
+      </p>
+
+      <h3>If Source Control shows no changes</h3>
+      <p>
+        The panel only shows files that have been <strong>saved</strong>. If an edit does
+        not appear, save the file first (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Also make sure VS
+        Code has opened the repository folder itself, not its parent folder — the Git
+        icon in the Activity Bar only appears for a folder that contains <code>.git</code>.
+      </p>
+
+      <h2>4. What I learned</h2>
+      <p>
+        The editor is more than a place to type code. With Live Server I see the result of
+        a change in under a second, which makes CSS much easier to learn. The Source
+        Control panel shows the same information as <code>git status</code>, just
+        visually: staged files on top, unstaged below. I now prefer the terminal for
+        multi-step Git work and the panel for small, single-file commits.
+      </p>
+      <p>
+        Next I want to learn VS Code snippets and tasks, so repetitive HTML structure takes
+        fewer keystrokes.
+      </p>
+
+      <h2>5. Files and references</h2>
+      <ul>
+        <li>Editor: <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+        <li>Extension: <a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server</a></li>
+        <li>Extension: <a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier</a></li>
+        <li>VS Code Docs — <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">Source Control</a></li>
+        <li>VS Code Docs — <a href="https://code.visualstudio.com/docs/terminal/basics">Integrated terminal</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 Mukundabantu Mohammed · Built by hand with HTML and CSS.</span>
+    <span><a href="week02-website.html">Next: building this website →</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
