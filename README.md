@@ -35,9 +35,10 @@ Live site: <https://mkbantu.github.io>
 
 ## How it is built
 
-Hand-written HTML and CSS, no framework and no JavaScript. One shared `style.css`
-handles every page. The site is published with GitHub Pages from the `main` branch,
-root folder.
+HTML and CSS with Bootstrap 5 (loaded from a CDN) for the layout and components.
+One short `style.css` adds the details Bootstrap does not cover. The only JavaScript
+is Bootstrap's bundle for the mobile menu; there are no custom scripts. The site is
+published with GitHub Pages from the `main` branch, root folder.
 
 ## Credits
 

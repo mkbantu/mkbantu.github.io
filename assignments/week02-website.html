@@ -5,35 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Building this website | Week 02</title>
   <meta name="description" content="How this portfolio is organised, how the first page was written, how it was published with GitHub Pages, and what I would improve next.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="icon" href="../images/profile.jpg" type="image/jpeg">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="../index.html"><span class="dot"></span> mkbantu</a>
-    <nav aria-label="Main navigation">
-      <ul class="main-nav">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../about.html">About</a></li>
-        <li><a href="week01-git.html">Git &amp; GitHub</a></li>
-        <li><a href="week01-editor.html">Code editor</a></li>
-        <li><a href="week02-website.html" aria-current="page">This website</a></li>
-        <li><a href="../public-speaking.html">Public speaking</a></li>
+<header class="bg-white border-bottom sticky-top">
+  <nav class="navbar navbar-expand-lg container-fluid px-4 px-lg-5 py-1" aria-label="Main navigation">
+    <a class="navbar-brand fw-bold" href="../index.html">Mukundabantu</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="../about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="week01-git.html">Git &amp; GitHub</a></li>
+        <li class="nav-item"><a class="nav-link" href="week01-editor.html">Code editor</a></li>
+        <li class="nav-item"><a class="nav-link active" href="week02-website.html" aria-current="page">This website</a></li>
+        <li class="nav-item"><a class="nav-link" href="../public-speaking.html">Public speaking</a></li>
       </ul>
-    </nav>
-  </div>
+    </div>
+  </nav>
 </header>
 
 <main>
-  <div class="container">
+  <div class="container-fluid px-4 px-lg-5 py-4 py-lg-5">
     <div class="page-head">
       <p class="eyebrow">Week 02 · Task 3</p>
       <h1>Building and publishing this website</h1>
       <p class="summary">
-        How the site is organised, how I wrote the first page with hand-written HTML and
-        CSS, how I published it with GitHub Pages, and what I would improve next.
+        How the site is organised, how I built the pages with HTML, CSS and Bootstrap,
+        how I published it with GitHub Pages, and what I would improve next.
       </p>
     </div>
 
@@ -49,11 +53,13 @@
 
       <h3>Step 1 — Choose how to build it</h3>
       <p>
-        I chose <strong>plain HTML and CSS</strong> instead of a framework or a site
-        generator. The site is small, the pages are mostly text, and I wanted to understand
-        every line. A framework would have added a build step and dependencies without
-        solving a problem I actually had. If the site grows to dozens of pages, I would
-        revisit that decision and consider a static site generator.
+        I started with plain HTML and CSS, then moved the layout to <strong>Bootstrap
+        5</strong>, loaded from a CDN. Bootstrap provides the navbar, container, cards,
+        tables and alerts, and they already behave correctly on a phone, so I spend my
+        time on the writing instead of re-inventing spacing. My own <code>style.css</code>
+        is now a short layer on top of Bootstrap for the few details it does not cover,
+        such as the round hero photo, code blocks and the session timeline. There is no
+        build step: the browser loads Bootstrap directly.
       </p>
 
       <h3>Step 2 — Organise the folders</h3>
@@ -91,24 +97,29 @@
   &lt;meta charset="UTF-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
   &lt;title&gt;Mukundabantu Mohammed | Documentation Portfolio&lt;/title&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
   &lt;link rel="stylesheet" href="style.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;header&gt;…navigation…&lt;/header&gt;
+  &lt;header&gt;…Bootstrap navbar…&lt;/header&gt;
   &lt;main&gt;…content…&lt;/main&gt;
   &lt;footer&gt;…credits…&lt;/footer&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
       <p>
-        The navigation is one list of links repeated on every page. On assignment pages
+        The navigation is a Bootstrap navbar repeated on every page. On assignment pages
         the paths start with <code>../</code> because those files live one folder deeper.
         The menu item for the current page carries <code>aria-current="page"</code>, which
-        both styles the active link and tells a screen reader where the reader is.
+        both styles the active link and tells a screen reader where the reader is. On a
+        phone the links collapse behind a menu button, which Bootstrap's own bundle opens
+        and closes.
       </p>
       <p>
-        All styling lives in one shared <code>style.css</code>. I used CSS variables for
-        the colours, a maximum content width, and a grid that collapses to one column on
-        a phone. There is no JavaScript on the site.
+        Bootstrap supplies the colours, spacing and components; my shared
+        <code>style.css</code> only adds the details it does not cover. The only JavaScript
+        on the site is Bootstrap's own bundle, which opens and closes the menu on a phone.
+        There are no custom scripts.
       </p>
       <figure>
         <img src="../images/assignments/local-preview.jpg"
@@ -149,7 +160,7 @@
         the root of that address.
       </p>
       <figure>
-        <div class="shot-placeholder">
+        <div class="shot-placeholder border border-2 border-secondary-subtle rounded-3 p-4 p-md-5 text-center text-secondary">
           <strong>[Screenshot 4]</strong>
           GitHub → Settings → Pages, showing “Deploy from a branch”, branch <code>main</code>, folder <code>/ (root)</code>.
         </div>
@@ -213,7 +224,7 @@
       </ul>
 
       <h2>5. Group review</h2>
-      <div class="callout warn">
+      <div class="alert alert-warning">
         <p><strong>[To complete after the peer review]</strong> Replace this box with two or three sentences: which two teammates reviewed the site, what they said was clear, what step was missing or confusing, and what you changed as a result.</p>
       </div>
       <p>
@@ -228,23 +239,27 @@
         <li>Repository: <a href="https://github.com/mkbantu/mkbantu.github.io">github.com/mkbantu/mkbantu.github.io</a></li>
         <li>GitHub Docs — <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">Creating a GitHub Pages site</a></li>
         <li>MDN — <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a></li>
+        <li>Bootstrap 5 — <a href="https://getbootstrap.com/docs/5.3/">getbootstrap.com/docs/5.3</a></li>
         <li>ImageMagick — <a href="https://imagemagick.org/">imagemagick.org</a></li>
       </ul>
     </div>
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <span>© 2026 Mukundabantu Mohammed · Built by hand with HTML and CSS.</span>
-    <span class="footer-center"><a href="../public-speaking.html">Next: public speaking →</a></span>
-    <span class="footer-right">
-      <a href="https://github.com/mkbantu">GitHub</a> ·
-      <a href="https://linkedin.com/in/mukundabantu-mohammed-186aa8295">LinkedIn</a> ·
-      <a href="mailto:mkbantu56@gmail.com">Email</a>
-    </span>
+<footer class="border-top bg-light mt-5 py-4 small text-secondary">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="row g-3 align-items-center">
+      <div class="col-12 col-md-4">© 2026 Mukundabantu Mohammed</div>
+      <div class="col-12 col-md-4 text-md-center"><a class="link-secondary text-decoration-none" href="../public-speaking.html">Next: public speaking →</a></div>
+      <div class="col-12 col-md-4 text-md-end">
+        <a class="link-secondary text-decoration-none" href="https://github.com/mkbantu">GitHub</a> ·
+        <a class="link-secondary text-decoration-none" href="https://linkedin.com/in/mukundabantu-mohammed-186aa8295">LinkedIn</a> ·
+        <a class="link-secondary text-decoration-none" href="mailto:mkbantu56@gmail.com">Email</a>
+      </div>
+    </div>
   </div>
 </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
