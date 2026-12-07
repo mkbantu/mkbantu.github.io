@@ -59,7 +59,7 @@
       <figure>
         <img src="../images/assignments/github-profile.jpg"
              alt="GitHub profile page for mkbantu showing the username and avatar"
-             width="1100" height="825" loading="lazy">
+             width="1100" height="773" loading="lazy">
         <figcaption>Figure 1: My GitHub profile (<code>@mkbantu</code>). The username in the URL becomes the address of my website.</figcaption>
       </figure>
 
@@ -78,9 +78,9 @@ git config --global user.email "mkbantu56@gmail.com"</code></pre>
       <p>To confirm the values were saved:</p>
       <pre><code>git config --global --list</code></pre>
       <figure>
-        <img src="../images/assignments/git-config.jpg"
+        <img src="../images/assignments/git-config.png"
              alt="Terminal showing git config --global --list with user.name=Mukundabantu Mohammed and user.email=mkbantu56@gmail.com"
-             width="1100" height="430" loading="lazy">
+             width="1256" height="156" loading="lazy">
         <figcaption>Figure 2: The global Git identity used for every commit on this machine.</figcaption>
       </figure>
 
@@ -102,9 +102,9 @@ ssh-add ~/.ssh/id_ed25519</code></pre>
         <p><strong>Only the public key is shared.</strong> The file ending in <code>.pub</code> is safe to paste into GitHub. The private key (<code>id_ed25519</code>, without <code>.pub</code>) must never leave my computer.</p>
       </div>
       <figure>
-        <img src="../images/assignments/ssh-keygen.jpg"
+        <img src="../images/assignments/ssh-keygen.png"
              alt="Terminal showing the ssh-keygen command and the printed ed25519 public key"
-             width="1100" height="604" loading="lazy">
+             width="1256" height="266" loading="lazy">
         <figcaption>Figure 3: Generating the key pair and printing the public half. Only the <code>.pub</code> line is shared.</figcaption>
       </figure>
 
@@ -160,9 +160,9 @@ git commit -m "Add first version of the home page"</code></pre>
       <p>To review the history I had created:</p>
       <pre><code>git log --oneline</code></pre>
       <figure>
-        <img src="../images/assignments/git-log.jpg"
+        <img src="../images/assignments/git-log.png"
              alt="Terminal showing git log --oneline with the portfolio commits listed newest first"
-             width="1100" height="697" loading="lazy">
+             width="1256" height="332" loading="lazy">
         <figcaption>Figure 7: My commit history. Each line is one saved change with its short hash and message.</figcaption>
       </figure>
 
@@ -190,9 +190,9 @@ git@github.com: Permission denied (publickey).</code></pre>
         <p><strong>Lesson:</strong> <code>Permission denied (publickey)</code> almost always means the key is missing from the account, or the SSH agent is not holding it. Check <code>ssh-add -l</code> and the GitHub SSH settings before changing anything else.</p>
       </div>
       <figure>
-        <img src="../images/assignments/ssh-denied.jpg"
+        <img src="../images/assignments/ssh-denied.png"
              alt="Terminal showing ssh -T git@github.com returning Permission denied (publickey), with the cause and fix"
-             width="1100" height="530" loading="lazy">
+             width="1256" height="222" loading="lazy">
         <figcaption>Figure 8: The real <code>Permission denied (publickey)</code> error. The fix is to add the public key to GitHub, then run the test again.</figcaption>
       </figure>
 
