@@ -37,6 +37,30 @@ img { max-width: 100%; height: auto; }
 
 .navbar .nav-link.active { color: var(--bs-primary); font-weight: 600; }
 
+/* Account links sit on the right; the page links are centred on wide screens. */
+.nav-account .nav-link { color: var(--bs-secondary-color); }
+.nav-account .nav-link:hover,
+.nav-account .nav-link:focus { color: var(--bs-primary); }
+
+@media (max-width: 1199.98px) {
+  .nav-account {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar { position: relative; }
+  .nav-main {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    margin: 0;
+  }
+}
+
 @media (max-width: 991.98px) {
   .hero { grid-template-columns: 1fr; }
   .photo-frame { margin-top: 2rem; }
