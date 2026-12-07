@@ -249,7 +249,27 @@ summary { cursor: pointer; font-weight: bold; padding: 0.5rem 0; }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.footer-inner > * {
+  flex: 1;
+}
+
+.footer-center {
+  text-align: center;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .footer-inner > * {
+    flex: 1 1 100%;
+    text-align: left;
+  }
 }
 
 /* ---------- Small screens ---------- */
