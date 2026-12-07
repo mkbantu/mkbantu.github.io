@@ -246,28 +246,28 @@ summary { cursor: pointer; font-weight: bold; padding: 0.5rem 0; }
 }
 
 .footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 0.75rem 1.5rem;
 }
 
-.footer-inner > * {
-  flex: 1;
-}
-
 .footer-center {
   text-align: center;
+  white-space: nowrap;
 }
 
 .footer-right {
+  justify-self: end;
   text-align: right;
 }
 
 @media (max-width: 700px) {
-  .footer-inner > * {
-    flex: 1 1 100%;
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+  .footer-right {
+    justify-self: start;
     text-align: left;
   }
 }
